@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "labkit-sklearn"
+version = "0.1.0"
+description = "Convert and run Fiji Labkit (.classifier) pixel classification models with scikit-learn in Python."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.4",
+    "javaobj-py3>=0.4.4",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "cupy-cuda12x[ctk]>=13.0",
+]
+dev = [
+    "pytest>=7.0",
+    "tifffile>=2023.1",
+    "joblib>=1.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["labkit_sklearn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
